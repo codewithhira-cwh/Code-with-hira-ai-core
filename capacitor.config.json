@@ -1,0 +1,9 @@
+{
+  "appId": "com.codewithhira.aicore",
+  "appName": "HIRA AI",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#05050b"
+  }
+}
