@@ -52,6 +52,11 @@ jobs:
       - name: Copy web assets into Android project
         run: npx cap sync android
 
+      - name: Use Maven Central mirror to avoid rate limits
+        working-directory: android
+        run: |
+          find . -name '*.gradle' -type f -print0 | xargs -0 -r sed -i 's#mavenCentral()#maven { url "https://maven-central.storage-download.googleapis.com/maven2" }#g'
+
       - name: Build debug APK
         working-directory: android
         run: |
